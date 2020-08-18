@@ -32,7 +32,7 @@ UserService
         return userMapper.insert(new User(null, user.getUsername(),encodedSalt,hashedPassword,user.getFirstname(),user.getLastname()));
     }
 ```
-Authentication
+# Authentication  
 AuthenticationService
 ```
 @Service
@@ -64,6 +64,39 @@ public class AuthenticationService implements AuthenticationProvider {
     @Override
     public boolean supports(Class<?> aClass) {
         return authentication.equals(UsernamePasswordAuthenticationToken.class);
+    }
+}
+```
+
+# Security Configuration
+```
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig extends WebSecurityConfigurerAdapter {
+
+    private AuthenticationService authenticationService;
+
+    public SecurityConfig(AuthenticationService authenticationService) {
+        this.authenticationService = authenticationService;
+    }
+
+    @Override
+    protected void configure(AuthenticationManagerBuilder auth) {
+        auth.authenticationProvider(this.authenticationService);
+    }
+
+    @Override
+    protected void configure(HttpSecurity http) throws Exception {
+        http.authorizeRequests()
+                .antMatchers("/signup", "/css/**", "/js/**").permitAll()
+                .anyRequest().authenticated();
+
+        http.formLogin()
+                .loginPage("/login")
+                .permitAll();
+
+        http.formLogin()
+                .defaultSuccessUrl("/home", true);
     }
 }
 ```
