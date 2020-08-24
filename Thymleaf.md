@@ -8,8 +8,12 @@
 
 # Conditional
 ## th:if / th:else
-`<h1 th:unless="${msg.contains('goodby')" th:text="${msg}">`
-
+```xml
+<h1 th:unless="${msg.contains('goodby')" th:text="${msg}">
+```
+```java
+model.addAttribute("greetings", this.messageListService.getMessages());
+```
 # Reference
 [Thymleaf Tutorial](https://www.thymeleaf.org/doc/tutorials/3.0/usingthymeleaf.html#introducing-thymeleaf)<br>
 [Thymleaf Syntext](https://www.thymeleaf.org/doc/tutorials/3.0/usingthymeleaf.html#standard-expression-syntax)<br>
